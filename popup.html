@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoho CRM Filter Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Zoho CRM Filter Manager</h1>
+      <p class="subtitle">Hide unwanted filters to reduce clutter</p>
+    </header>
+
+    <div id="status" class="status hidden"></div>
+
+    <div id="loading" class="loading">
+      <p>Loading filters from current page...</p>
+    </div>
+
+    <div id="notZoho" class="error hidden">
+      <p>This extension only works on Zoho CRM pages.</p>
+      <p class="hint">Navigate to a Zoho CRM module (Leads, Contacts, etc.) and click the extension icon again.</p>
+    </div>
+
+    <div id="filterContainer" class="hidden">
+      <div class="module-info">
+        <span class="module-label">Module:</span>
+        <span id="moduleName" class="module-name"></span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search filters...">
+      </div>
+
+      <div class="actions">
+        <button id="showAll" class="btn btn-secondary">Show All</button>
+        <button id="hideAll" class="btn btn-secondary">Hide All</button>
+        <button id="resetBtn" class="btn btn-danger">Reset to Default</button>
+      </div>
+
+      <div id="filterList" class="filter-list"></div>
+
+      <div class="footer">
+        <button id="saveBtn" class="btn btn-primary">Apply Changes</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Zoho CRM Filter Manager",
+  "version": "1.2.0",
+  "description": "Hide and manage Zoho CRM advanced filters to reduce clutter",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.zoho.com/*",
+    "https://*.zoho.eu/*",
+    "https://*.zoho.in/*",
+    "https://*.zoho.com.au/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.zoho.com/*",
+        "https://*.zoho.eu/*",
+        "https://*.zoho.in/*",
+        "https://*.zoho.com.au/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
